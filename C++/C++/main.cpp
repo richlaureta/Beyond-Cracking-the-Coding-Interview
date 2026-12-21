@@ -5389,7 +5389,6 @@ int main(int argc, const char *argv[]) {
     //Problem 36.10 - Shortest-Path Queries
     
     
-    
     cout << "ALL SHORTEST PATH QUERIES TESTS PROVIDED HAVE PASSED." << endl;
     
     cout << "RUN SUCCESSFUL." << endl;
