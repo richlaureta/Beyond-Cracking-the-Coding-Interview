@@ -374,6 +374,8 @@ void dfsMaxHilliness(int node, const vector<vector<int>> &graph, const vector<do
 double maxHilliness(const vector<vector<int>>& graph, const vector<double>& heights);
 double highestAverageElevationGain(int V, const vector<vector<int>> edges);
 int firstTimeAllConnected(int V, const vector<pair<int, int>>& cables);
+vector<vector<int>> shortestPathQueries(const vector<vector<int>> &graph, int start, const vector<int> &queries);
+void dfsShortestPath(int start, int indexNode, vector<vector<int>> &pathVector, vector<int> &temporaryPathVector, unordered_set<int> &temporaryNodeSet, map<pair<int, int>, pair<int, int>> &startEndPairMap, const vector<vector<int>> &graph);
 
 //Miscelaneous
 int romanToInt(string s);

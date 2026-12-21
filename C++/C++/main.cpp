@@ -5388,6 +5388,60 @@ int main(int argc, const char *argv[]) {
     
     //Problem 36.10 - Shortest-Path Queries
     
+    auto vecToStr = [](const std::vector<int>& vec) {
+        std::string str = "[";
+        for (size_t i = 0; i < vec.size(); i++) {
+          if (i > 0) str += ", ";
+          str += std::to_string(vec[i]);
+        }
+        str += "]";
+        return str;
+      };
+
+      auto vecVecToStr = [&vecToStr](const std::vector<std::vector<int>>& vec) {
+        std::string str = "[";
+        for (size_t i = 0; i < vec.size(); i++) {
+          if (i > 0) str += ", ";
+          str += vecToStr(vec[i]);
+        }
+        str += "]";
+        return str;
+      };
+
+      std::vector<std::tuple<std::vector<std::vector<int>>, int, std::vector<int>,
+                             std::vector<std::vector<int>>>>
+          tests = {// Example
+                   {{{1}, {0, 2, 5, 4}, {1, 4, 5}, {}, {5, 2, 1}, {1, 2, 4}},
+                    0,
+                    {1, 0, 3, 4},
+                    {{0, 1}, {0}, {}, {0, 1, 4}}},
+                   // Simple line graph
+                   {{{1}, {0, 2}, {1}}, 0, {1, 2}, {{0, 1}, {0, 1, 2}}},
+                   // Disconnected components
+                   {{{1}, {0}, {3}, {2}}, 0, {1, 2, 3}, {{0, 1}, {}, {}}},
+                   // Complete graph
+                   {{{1, 2}, {0, 2}, {0, 1}}, 0, {1, 2}, {{0, 1}, {0, 2}}},
+                   // Single node
+                   {{
+                        {},
+                    },
+                    0,
+                    {0},
+                    {{0}}},
+                   // Empty queries
+                   {{{1}, {0}}, 0, {}, {}}};
+
+      for (const auto& [graph, start, queries, want] : tests) {
+        auto got = shortestPathQueries(graph, start, queries);
+
+        if (got != want) {
+          throw std::runtime_error(
+              "\nshortestPathQueries(" + vecVecToStr(graph) + ", " +
+              std::to_string(start) + ", " + vecToStr(queries) +
+              "): got: " + std::to_string(got[0].size()) +
+              ", want: " + std::to_string(want[0].size()) + "\n");
+        }
+      }
     
     cout << "ALL SHORTEST PATH QUERIES TESTS PROVIDED HAVE PASSED." << endl;
     
