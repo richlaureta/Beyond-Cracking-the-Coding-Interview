@@ -388,7 +388,7 @@ int firstTimeAllConnected(int V, const vector<pair<int, int>>& cables)
     return -1;
 }
 
-void dfsShortestPath(int start, int indexNode, vector<vector<int>> &pathVector, vector<int> &temporaryPathVector, unordered_set<int> &temporaryNodeSet, map<pair<int, int>, pair<int, int>> &startEndPairMap, const vector<vector<int>> &graph)
+void dfsShortestPath(string start, int indexNode, vector<vector<int>> &pathVector, vector<int> &temporaryPathVector, unordered_set<int> &temporaryNodeSet, unordered_map<string, pair<int, int>> &startEndPairMap, const vector<vector<int>> &graph)
 {
     //Problem 36.10 - Shortest-Path Queries
     
@@ -397,13 +397,19 @@ void dfsShortestPath(int start, int indexNode, vector<vector<int>> &pathVector, 
     pathVector.push_back(pathCopy);
     temporaryNodeSet.insert(indexNode);
     
-    if(startEndPairMap.find({start, indexNode}) == startEndPairMap.end())
+    string endNodeStringKey = to_string(indexNode);
+    string keyString;
+    keyString.reserve(start.size() + endNodeStringKey.size());
+    keyString.append(start);
+    keyString.append(endNodeStringKey);
+    
+    if(startEndPairMap.find(keyString) == startEndPairMap.end())
     {
-        startEndPairMap[{start, indexNode}] = {pathVector.size() - 1, temporaryPathVector.size()};
+        startEndPairMap[keyString] = {pathVector.size() - 1, temporaryPathVector.size()};
     }
-    else if(temporaryPathVector.size() < startEndPairMap[{start, indexNode}].second)
+    else if(temporaryPathVector.size() < startEndPairMap[keyString].second)
     {
-        startEndPairMap[{start, indexNode}] = {pathVector.size() - 1, temporaryPathVector.size()};
+        startEndPairMap[keyString] = {pathVector.size() - 1, temporaryPathVector.size()};
     }
 
     for(int nodeIndex: graph[indexNode])
@@ -420,24 +426,32 @@ vector<vector<int>> shortestPathQueries(const vector<vector<int>> &graph, int st
 {
     //Problem 36.10 - Shortest-Path Queries
     
-    map<pair<int, int>, pair<int, int>> startEndPairMap;
+    unordered_map<string, pair<int, int>> startEndPairMap;
     vector<vector<int>> pathVector;
     vector<int> temporaryPathVector;
     unordered_set<int> temporaryNodeSet;
     
-    dfsShortestPath(start, start, pathVector, temporaryPathVector, temporaryNodeSet, startEndPairMap, graph);
+    string startStringKey = to_string(start);
+    
+    dfsShortestPath(startStringKey, start, pathVector, temporaryPathVector, temporaryNodeSet, startEndPairMap, graph);
     
     vector<vector<int>> shortestPathVector;
     
     for(int endNode : queries)
     {
-        if(startEndPairMap.find({start, endNode}) == startEndPairMap.end())
+        string endNodeStringKey = to_string(endNode);
+        string keyString;
+        keyString.reserve(startStringKey.size() + endNodeStringKey.size());
+        keyString.append(startStringKey);
+        keyString.append(endNodeStringKey);
+        
+        if(startEndPairMap.find(keyString) == startEndPairMap.end())
         {
             shortestPathVector.push_back({});
             continue;
         }
         
-        shortestPathVector.push_back({pathVector[startEndPairMap[{start, endNode}].first]});
+        shortestPathVector.push_back({pathVector[startEndPairMap[keyString].first]});
     }
     
     return shortestPathVector;
