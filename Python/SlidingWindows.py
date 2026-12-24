@@ -15,11 +15,10 @@ def most_weekly_sales(sales):
     
     while right_index < len(sales):
         current_sum = current_sum - sales[left_index] + sales[right_index]
+        
+        max_seven_day_sum = max(max_seven_day_sum, current_sum)
+        
         left_index += 1
-        
-        if current_sum > max_seven_day_sum:
-            max_seven_day_sum = current_sum
-        
         right_index += 1    
     
     return max_seven_day_sum
